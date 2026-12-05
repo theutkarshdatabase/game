@@ -1,13 +1,13 @@
 export async function onRequest(context) {
   const { request, next } = context;
 
-  // 1. Try to serve your own files first (index.html, utk.html, game_patched.js, etc.)
+  // 1. Serve files that exist in your GitHub repo first (index.html, utk.html, etc.)
   const localResponse = await next();
   if (localResponse.status !== 404) {
     return localResponse;
   }
 
-  // 2. If the file isn't in your repo (models, audio, fonts, API), fetch it from bapkarasta.com
+  // 2. Proxy missing files (game.js, fonts, icons, audio, 3D assets, API) from bapkarasta.com
   const url = new URL(request.url);
   const targetUrl = `https://bapkarasta.com${url.pathname}${url.search}`;
 
@@ -24,10 +24,45 @@ export async function onRequest(context) {
   });
 
   const response = await fetch(proxyRequest);
-
-  // 3. Return the response with clean headers
   const newHeaders = new Headers(response.headers);
   newHeaders.set("Access-Control-Allow-Origin", "*");
+
+  // 3. Auto-patch game.js (and any other .js files) on the fly
+  if (url.pathname.endsWith(".js") && response.ok) {
+    let js = await response.text();
+
+    js = js.replace(/\b(window|document|self)\.location\b/g, "__FAKE_LOC");
+    js = js.replace(
+      /(?<![.\w$])location\.(href|origin|hostname|host|protocol|pathname|search|hash)\b/g,
+      "__FAKE_LOC.$1"
+    );
+
+    const patchHeader =
+      'const __FAKE_LOC = new URL("https://bapkarasta.com/");\n' +
+      '__FAKE_LOC.reload = () => window.location.reload();\n' +
+      '__FAKE_LOC.assign = (u) => window.location.assign(u);\n' +
+      '__FAKE_LOC.replace = (u) => window.location.replace(u);\n' +
+      'if (!window.__FETCH_PATCHED) {\n' +
+      '  window.__FETCH_PATCHED = true;\n' +
+      '  const __origFetch = window.fetch.bind(window);\n' +
+      '  window.fetch = (input, init) => {\n' +
+      '    if (typeof input === "string" && input.startsWith("https://bapkarasta.com/")) {\n' +
+      '      input = input.replace("https://bapkarasta.com", window.location.origin);\n' +
+      '    }\n' +
+      '    return __origFetch(input, init);\n' +
+      '  };\n' +
+      '}\n';
+
+    newHeaders.delete("content-length");
+    newHeaders.delete("content-encoding");
+    newHeaders.delete("etag");
+
+    return new Response(patchHeader + js, {
+      status: response.status,
+      statusText: response.statusText,
+      headers: newHeaders,
+    });
+  }
 
   return new Response(response.body, {
     status: response.status,
