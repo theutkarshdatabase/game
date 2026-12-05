@@ -7,7 +7,7 @@ export async function onRequest(context) {
     return localResponse;
   }
 
-  // 2. Proxy missing files (game.js, fonts, icons, audio, 3D assets, API) from bapkarasta.com
+  // 2. Proxy missing files (game.js, audio, fonts, icons, 3D assets, API) from bapkarasta.com
   const url = new URL(request.url);
   const targetUrl = `https://bapkarasta.com${url.pathname}${url.search}`;
 
@@ -27,7 +27,7 @@ export async function onRequest(context) {
   const newHeaders = new Headers(response.headers);
   newHeaders.set("Access-Control-Allow-Origin", "*");
 
-  // 3. Auto-patch game.js (and any other .js files) on the fly
+  // 3. Auto-patch JS files on the fly
   if (url.pathname.endsWith(".js") && response.ok) {
     let js = await response.text();
 
@@ -42,14 +42,21 @@ export async function onRequest(context) {
       '__FAKE_LOC.reload = () => window.location.reload();\n' +
       '__FAKE_LOC.assign = (u) => window.location.assign(u);\n' +
       '__FAKE_LOC.replace = (u) => window.location.replace(u);\n' +
-      'if (!window.__FETCH_PATCHED) {\n' +
-      '  window.__FETCH_PATCHED = true;\n' +
+      'if (!window.__NET_PATCHED) {\n' +
+      '  window.__NET_PATCHED = true;\n' +
+      '  const __fixUrl = (u) => typeof u === "string" ? u.replace(/^https?:\\/\\/bapkarasta\\.com/, window.location.origin) : u;\n' +
       '  const __origFetch = window.fetch.bind(window);\n' +
       '  window.fetch = (input, init) => {\n' +
-      '    if (typeof input === "string" && input.startsWith("https://bapkarasta.com/")) {\n' +
-      '      input = input.replace("https://bapkarasta.com", window.location.origin);\n' +
-      '    }\n' +
+      '    if (typeof input === "string") input = __fixUrl(input);\n' +
+      '    else if (input instanceof URL) input = __fixUrl(input.href);\n' +
+      '    else if (input instanceof Request) input = new Request(__fixUrl(input.url), input);\n' +
       '    return __origFetch(input, init);\n' +
+      '  };\n' +
+      '  const __OrigAudio = window.Audio;\n' +
+      '  window.Audio = function(src) { return new __OrigAudio(__fixUrl(src)); };\n' +
+      '  const __origOpen = XMLHttpRequest.prototype.open;\n' +
+      '  XMLHttpRequest.prototype.open = function(m, u, ...rest) {\n' +
+      '    return __origOpen.call(this, m, __fixUrl(u), ...rest);\n' +
       '  };\n' +
       '}\n';
 
