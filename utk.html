@@ -1,0 +1,612 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101018">
+<title>Utkarsh — Beyond Ordinary</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap');
+
+:root {
+  --bg:#101018;
+  --card:#191923;
+  --text:#f4f2fa;
+  --muted:#a4a1b2;
+  --accent:#c7a7ff;
+  --border:#ffffff12;
+}
+
+.light {
+  --bg:#f5f3fa;
+  --card:#ffffff;
+  --text:#191625;
+  --muted:#6c6879;
+  --accent:#7950ca;
+  --border:#00000012;
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+
+html {scroll-behavior:smooth}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,sans-serif;
+  transition:.3s;
+  line-height:1.7;
+}
+
+a {color:inherit;text-decoration:none}
+
+nav {
+  position:sticky;
+  top:0;
+  z-index:10;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:17px 7%;
+  background:var(--bg);
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(15px);
+}
+
+.logo {font-weight:900;font-size:21px}
+.logo span {color:var(--accent)}
+
+.navlinks {
+  display:flex;
+  gap:24px;
+  align-items:center;
+  font-size:13px;
+  color:var(--muted);
+}
+
+.navlinks a:hover {color:var(--accent)}
+
+.theme {
+  background:var(--card);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:50px;
+  padding:9px 14px;
+  cursor:pointer;
+}
+
+section {
+  max-width:1100px;
+  margin:auto;
+  padding:85px 7%;
+}
+
+.hero {
+  min-height:85vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.tag {
+  display:inline-block;
+  border:1px solid var(--border);
+  padding:7px 14px;
+  border-radius:50px;
+  color:var(--accent);
+  font-size:12px;
+  width:max-content;
+  margin-bottom:25px;
+}
+
+h1 {
+  font-size:clamp(45px,9vw,100px);
+  line-height:1.05;
+  letter-spacing:-5px;
+  font-weight:900;
+}
+
+h1 span {
+  color:var(--accent);
+  font-family:"Playfair Display",serif;
+  font-style:italic;
+}
+
+.hero p {
+  max-width:590px;
+  color:var(--muted);
+  margin-top:25px;
+  font-size:16px;
+}
+
+.buttons {
+  display:flex;
+  gap:12px;
+  margin-top:30px;
+  flex-wrap:wrap;
+}
+
+.btn {
+  padding:13px 22px;
+  background:var(--accent);
+  color:#17101f;
+  border-radius:8px;
+  font-weight:700;
+  font-size:13px;
+  border:1px solid var(--accent);
+  cursor:pointer;
+}
+
+.btn.secondary {
+  color:var(--text);
+  background:transparent;
+  border-color:var(--border);
+}
+
+.section-label {
+  color:var(--accent);
+  font-size:11px;
+  letter-spacing:3px;
+  font-weight:800;
+  margin-bottom:12px;
+}
+
+h2 {
+  font-size:clamp(30px,5vw,48px);
+  font-family:"Playfair Display",serif;
+  margin-bottom:25px;
+}
+
+.intro {
+  color:var(--muted);
+  max-width:720px;
+  font-size:15px;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:17px;
+  margin-top:30px;
+}
+
+.card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:25px;
+  transition:.3s;
+}
+
+.card:hover {
+  transform:translateY(-5px);
+  border-color:var(--accent);
+}
+
+.card .emoji {font-size:27px;margin-bottom:15px}
+.card h3 {font-size:18px;margin-bottom:9px}
+.card p {color:var(--muted);font-size:13px}
+
+.full {grid-column:1/-1}
+
+.stat {
+  font-size:35px;
+  font-weight:900;
+  color:var(--accent);
+}
+
+.pill {
+  display:inline-block;
+  font-size:11px;
+  background:var(--bg);
+  padding:6px 10px;
+  border-radius:30px;
+  margin:5px 3px 0 0;
+  color:var(--muted);
+}
+
+.timeline {
+  border-left:2px solid var(--accent);
+  padding-left:25px;
+  margin:25px 0;
+}
+
+.timeline-item {
+  margin-bottom:30px;
+  position:relative;
+}
+
+.timeline-item:before {
+  content:"";
+  position:absolute;
+  width:10px;height:10px;
+  background:var(--accent);
+  border-radius:50%;
+  left:-31px;top:9px;
+}
+
+.timeline-item p {color:var(--muted);font-size:13px}
+
+.quote {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:40px;
+  font-family:"Playfair Display",serif;
+  font-size:clamp(22px,4vw,35px);
+  text-align:center;
+}
+
+.quote span {color:var(--accent)}
+
+footer {
+  text-align:center;
+  border-top:1px solid var(--border);
+  padding:35px 15px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.reveal {
+  opacity:0;
+  transform:translateY(25px);
+  transition:.7s;
+}
+
+.reveal.show {
+  opacity:1;
+  transform:translateY(0);
+}
+
+@media(max-width:650px) {
+  .navlinks a {display:none}
+  .grid {grid-template-columns:1fr}
+  .full {grid-column:auto}
+  section {padding:65px 6%}
+  h1 {letter-spacing:-3px}
+  nav {padding:15px 5%}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">UTKARSH<span>.</span></div>
+
+  <div class="navlinks">
+    <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#projects">Projects</a>
+    <a href="#fun">Fun Zone</a>
+    <button class="theme" onclick="toggleTheme()">☀ / ☾</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+  <div class="tag">✦ STUDENT • CREATOR • DREAMER</div>
+
+  <h1>Hi, I'm<br><span>Utkarsh.</span></h1>
+
+  <p>
+    A Class 11 student with a curious mind, big dreams,
+    a little bit of coding obsession and an unreasonable
+    number of ideas.
+    <br><br>
+    Currently studying, building and figuring out life.
+  </p>
+
+  <div class="buttons">
+    <a href="#about" class="btn">Explore My World ↗</a>
+    <a href="#projects" class="btn secondary">My Projects</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+  <div class="section-label">01 / INTRODUCTION</div>
+  <h2>Not just another student.</h2>
+
+  <p class="intro">
+    I'm Utkarsh Yadav. A student, technology enthusiast,
+    aspiring entrepreneur and someone who believes that
+    ideas are worth exploring, even when they sound crazy.
+    I love learning new things, experimenting with technology
+    and creating things from scratch.
+  </p>
+
+  <div class="grid">
+    <div class="card">
+      <div class="emoji">🎓</div>
+      <h3>Student Life</h3>
+      <p>Currently in Class 11, exploring Physics, Chemistry
+      and Mathematics while preparing for the future.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">💻</div>
+      <h3>Tech Enthusiast</h3>
+      <p>Interested in websites, apps, APIs, JavaScript,
+      HTML, CSS and digital innovation.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🚀</div>
+      <h3>Entrepreneurial Mindset</h3>
+      <p>Always thinking about new ideas, platforms,
+      business models and opportunities.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🧠</div>
+      <h3>Curious Mind</h3>
+      <p>I don't just want to know what works.
+      I want to understand how it works.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education">
+  <div class="section-label">02 / ACADEMIC JOURNEY</div>
+  <h2>Currently in Class 11.</h2>
+
+  <p class="intro">
+    The PCM era. A new chapter of learning, challenges
+    and occasionally questioning my life choices.
+  </p>
+
+  <div class="grid">
+    <div class="card">
+      <div class="emoji">⚛️</div>
+      <h3>Physics</h3>
+      <p>Understanding the universe, one formula at a time.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🧪</div>
+      <h3>Chemistry</h3>
+      <p>Reactions, equations and a lot of revision.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">📐</div>
+      <h3>Mathematics</h3>
+      <p>Where x is unknown and sometimes so is my confidence.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🎯</div>
+      <h3>JEE Preparation</h3>
+      <p>Working towards engineering entrance goals
+      with consistent learning and practice.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+  <div class="section-label">03 / MY CREATIONS</div>
+  <h2>Ideas into reality.</h2>
+
+  <p class="intro">
+    I enjoy building digital projects and experimenting
+    with technology. Here are some of my creations.
+  </p>
+
+  <div class="grid">
+    <div class="card full">
+      <div class="emoji">🚩</div>
+      <h3>StudyParcham</h3>
+      <p>
+        My educational platform project, created with the
+        vision of making learning resources more accessible
+        for students.
+      </p>
+      <br>
+      <a href="https://studyparcham.in" class="btn">
+        Visit StudyParcham ↗
+      </a>
+      <br><br>
+      <span class="pill">Education</span>
+      <span class="pill">Technology</span>
+      <span class="pill">EdTech</span>
+      <span class="pill">My Main Project</span>
+    </div>
+
+    <div class="card">
+      <div class="emoji">📚</div>
+      <h3>BookParcham</h3>
+      <p>A digital library concept focused on educational
+      books and learning resources.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🌐</div>
+      <h3>Web Experiments</h3>
+      <p>Exploring APIs, web development, hosting,
+      automation and interactive interfaces.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PERSONALITY -->
+
+<section>
+  <div class="section-label">04 / PERSONALITY</div>
+  <h2>Things that define me.</h2>
+
+  <div class="grid">
+    <div class="card">
+      <div class="emoji">🔥</div>
+      <h3>Ambitious</h3>
+      <p>Thinking big, starting small and learning every day.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">💡</div>
+      <h3>Creative</h3>
+      <p>One idea often leads to five more ideas.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🔍</div>
+      <h3>Experimental</h3>
+      <p>Sometimes the best way to learn is to try and debug.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">📈</div>
+      <h3>Growth Mindset</h3>
+      <p>Not perfect. Not finished. Always improving.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FUN ZONE -->
+
+<section id="fun">
+  <div class="section-label">05 / CLASSIFIED MEMES</div>
+  <h2>The funny side. 😂</h2>
+
+  <p class="intro">
+    Serious dreams. Unserious moments.
+    Welcome to the unofficial Utkarsh Department of Fun.
+  </p>
+
+  <div class="grid">
+    <div class="card">
+      <div class="emoji">📚</div>
+      <h3>Study Plan</h3>
+      <p>Me: Today I'll study for 8 hours.</p>
+      <p>Also me: First, let me organise my study table.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">💻</div>
+      <h3>Developer Problems</h3>
+      <p>Fixing one small bug and accidentally
+      creating three new features.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🧮</div>
+      <h3>Maths Reality</h3>
+      <p>Question: Find x.</p>
+      <p>Me: Bro, even I am trying to find myself.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🚀</div>
+      <h3>Business Mind</h3>
+      <p>Teacher: Focus on your studies.</p>
+      <p>My brain: What if we build another startup?</p>
+    </div>
+
+    <div class="card full">
+      <div class="emoji">🤝</div>
+      <h3>My biggest achievement</h3>
+      <p>
+        Opening 27 browser tabs, remembering why I opened
+        3 of them, and somehow calling it productivity.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- GOALS -->
+
+<section>
+  <div class="section-label">06 / THE FUTURE</div>
+  <h2>Dreams don't have a deadline.</h2>
+
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <h3>📖 Present — Class 11</h3>
+      <p>Build strong academic foundations and
+      keep exploring technology.</p>
+    </div>
+
+    <div class="timeline-item">
+      <h3>🎓 Next — Engineering Goals</h3>
+      <p>Work towards JEE and future educational opportunities.</p>
+    </div>
+
+    <div class="timeline-item">
+      <h3>🚀 Future — Entrepreneurship</h3>
+      <p>Build meaningful products, businesses and
+      technology that can help people.</p>
+    </div>
+
+    <div class="timeline-item">
+      <h3>🌍 The Bigger Picture</h3>
+      <p>Create something valuable and make a difference.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- MOTIVATION -->
+
+<section>
+  <div class="quote">
+    "Don't just dream about the future.
+    <span>Build something for it.</span>"
+    <br>
+    <small style="font:12px Inter;color:var(--muted)">
+      — Utkarsh's unofficial life philosophy
+    </small>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">UTKARSH<span>.</span></div>
+  <br>
+  Designed with curiosity, ambition and a little humour.
+  <br><br>
+  © <span id="year"></span> Utkarsh Yadav
+  <br>
+  <span style="color:var(--accent)">Student. Creator. Work in progress.</span>
+</footer>
+
+<script>
+function toggleTheme() {
+  document.body.classList.toggle("light");
+  localStorage.setItem(
+    "utkarsh-theme",
+    document.body.classList.contains("light") ? "light" : "dark"
+  );
+}
+
+if(localStorage.getItem("utkarsh-theme")==="light") {
+  document.body.classList.add("light");
+}
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      entry.target.classList.add("show");
+    }
+  });
+},{threshold:0.12});
+
+document.querySelectorAll(".card, .quote, .timeline-item")
+.forEach(el => {
+  el.classList.add("reveal");
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>
