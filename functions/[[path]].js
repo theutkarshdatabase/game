@@ -53,7 +53,7 @@ export async function onRequest(context) {
       '    return __origFetch(input, init);\n' +
       '  };\n' +
       '  const __OrigAudio = window.Audio;\n' +
-      '  window.Audio = function(src) { return new __OrigAudio(__fixUrl(src)); };\n' +
+      '  window.Audio = function(src) { return src !== undefined ? new __OrigAudio(__fixUrl(src)) : new __OrigAudio(); };\n' +
       '  const __origOpen = XMLHttpRequest.prototype.open;\n' +
       '  XMLHttpRequest.prototype.open = function(m, u, ...rest) {\n' +
       '    return __origOpen.call(this, m, __fixUrl(u), ...rest);\n' +
